@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca RAG</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./consulta.mjs"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca">
+      <span class="libro" aria-hidden="true">▤</span>
+      <a href="./">Biblioteca RAG</a>
+      <span class="contexto">Proyecto educativo</span>
+    </div>
+  </header>
+  <main class="contenedor">
+    <div class="introduccion">
+      <h1>Consulta la biblioteca</h1>
+      <p>Pregunta por horarios, préstamos o servicios. Revisa los fragmentos que respaldan cada respuesta.</p>
+    </div>
+    <div class="columnas">
+      <section class="panel" aria-labelledby="pregunta-etiqueta">
+        <form id="consulta">
+          <label id="pregunta-etiqueta" for="pregunta">Tu pregunta</label>
+          <textarea id="pregunta" rows="3" maxlength="320"
+                    placeholder="Por ejemplo, ¿cuánto dura un préstamo?" required></textarea>
+          <button type="submit">Consultar <span aria-hidden="true">→</span></button>
+          <p id="progreso" role="status" hidden></p>
+        </form>
+        <p id="aviso" class="aviso" role="alert" hidden></p>
+        <section id="resultado" class="respuesta" aria-labelledby="titulo-respuesta" hidden>
+          <h2 id="titulo-respuesta">Respuesta</h2>
+          <p id="respuesta" aria-live="polite"></p>
+          <div id="fuentes"></div>
+        </section>
+        <noscript><p class="aviso">Activa JavaScript para consultar los documentos.</p></noscript>
+      </section>
+      <aside class="panel panel-lateral" aria-labelledby="titulo-ejemplos">
+        <h2 id="titulo-ejemplos">Preguntas de ejemplo</h2>
+        <ul id="ejemplos">
+          <li><button type="button">¿Cuántas veces puedo renovar un préstamo?</button></li>
+          <li><button type="button">¿La biblioteca abre los sábados?</button></li>
+          <li><button type="button">¿Cómo reservo una sala de estudio?</button></li>
+        </ul>
+        <p class="nota">El modelo se ejecuta en tu navegador. La primera respuesta con fuentes descarga unos 1,8&nbsp;GB.</p>
+        <p class="nota"><a href="https://github.com/mariela3009/biblioteca-rag">Código y documentos en GitHub</a></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

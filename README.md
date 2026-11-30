@@ -2,6 +2,8 @@
 
 Asistente en español para consultar cinco documentos ficticios de una biblioteca universitaria. Recupera los fragmentos más relevantes, pide a un modelo de lenguaje que redacte una respuesta con citas y muestra el texto original de cada fuente citada.
 
+**Demo pública:** [Biblioteca RAG en GitHub Pages](https://mariela3009.github.io/biblioteca-rag/). Genera la respuesta con Qwen 2.5 en el navegador y muestra los fragmentos enviados al modelo. La primera consulta con evidencia descarga cerca de 1,8 GB de pesos. Una consulta ajena al corpus se resuelve sin descargar el modelo.
+
 ## Ejecutar localmente
 
 Requiere Python 3.12. En Windows, desde PowerShell:
@@ -40,7 +42,15 @@ python -m unittest discover -s tests -v
 
 Las pruebas automatizadas usan un generador simulado. Validan la recuperación, el contexto enviado, las citas en la interfaz, la abstención, la entrada inválida y los errores del proveedor. GitHub Actions ejecuta estas pruebas en cambios de `main` y en solicitudes de integración.
 
-## Despliegue automático en Render
+## Despliegue automático en GitHub Pages
+
+`python build_pages.py` exporta a `dist/` los fragmentos y el índice TF-IDF construido en Python, junto con la interfaz. El navegador consulta el índice y usa Transformers.js en un trabajador web para ejecutar Qwen 2.5 en el dispositivo. Si el dispositivo no puede cargar el modelo, la interfaz muestra los fragmentos encontrados para que el usuario pueda leerlos.
+
+GitHub Actions ejecuta las pruebas de Flask y de la búsqueda del navegador, prepara el sitio y despliega el artefacto de Pages para cada cambio en `main`. Para reproducir la versión web local, ejecuta `python build_pages.py` y `python -m http.server 8000 --directory dist` y abre `http://127.0.0.1:8000/`.
+
+[Flujos personalizados de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Qwen 2.5 para Transformers.js](https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct)
+
+## Alternativa de despliegue con Flask en Render
 
 Conecta a Render el repositorio desde la integración de GitHub. En Render, crea un **Blueprint** con `render.yaml` e introduce `GEMINI_API_KEY` directamente en el panel. La configuración inicia Gunicorn, usa `/salud` como comprobación HTTP y activa el despliegue automático después de que pasen las comprobaciones de GitHub.
 
