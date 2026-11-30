@@ -18,10 +18,10 @@ Antes de iniciar, abre `.env` y configura `GEMINI_API_KEY` con una clave propia 
 Como alternativa local, ejecuta un modelo compatible con el servidor de llama.cpp. Por ejemplo, con el modelo Qwen descargado y `llama-server` en el PATH:
 
 ```powershell
-llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 2048
+llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 2048
 ```
 
-En `.env`, descomenta `LLAMA_URL`. Esta opción tiene prioridad sobre Gemini. Los pesos del modelo se descargan por separado. [Qwen 2.5 GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) · [Servidor de llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
+En `.env`, descomenta `LLAMA_URL`. Esta opción tiene prioridad sobre Gemini. Los pesos del modelo se descargan por separado. [Qwen 2.5 GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · [Servidor de llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 
 ## Cómo funciona
 
