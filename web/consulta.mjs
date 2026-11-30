@@ -40,7 +40,10 @@ function generar(pregunta, fragmentos) {
   return new Promise((resolve, reject) => {
     worker ??= new Worker(new URL('./modelo.mjs', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
-      if (data.estado === 'cargando') estado(`Descargando el modelo · ${data.porcentaje}%`);
+      if (data.estado === 'cargando') {
+        const avance = Number.isFinite(data.porcentaje) ? ` · ${data.porcentaje}%` : '…';
+        estado(`Descargando el modelo${avance}`);
+      }
       if (data.estado === 'generando') estado('Generando respuesta en este dispositivo…');
       if (data.estado === 'listo') resolve(data.respuesta);
       if (data.estado === 'error') reject(new Error('Modelo no disponible'));
@@ -70,10 +73,11 @@ formulario.addEventListener('submit', async evento => {
       corpus = await solicitud.json();
     }
     fragmentos = crearBuscador(corpus)(pregunta);
+    if (fragmentos.length) estado('Cargando el modelo…');
     const texto = fragmentos.length ? await generar(pregunta, fragmentos) : '';
     const abstencion = !texto || /^SIN_EVIDENCIA[.!]?$/i.test(texto);
     respuesta.textContent = abstencion ? corpus.sinEvidencia : texto;
-    mostrarFuentes(abstencion ? [] : fragmentos);
+    mostrarFuentes(fragmentos);
     resultado.hidden = false;
   } catch {
     respuesta.textContent = '';
