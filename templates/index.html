@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca RAG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='consulta.js') }}" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca">
+      <span class="libro" aria-hidden="true">▤</span>
+      <a href="{{ url_for('inicio') }}">Biblioteca RAG</a>
+      <span class="contexto">Proyecto educativo</span>
+    </div>
+  </header>
+  <main class="contenedor">
+    <div class="introduccion">
+      <h1>Consulta la biblioteca</h1>
+      <p>Pregunta por horarios, préstamos o servicios. Revisa los fragmentos que respaldan cada respuesta.</p>
+    </div>
+
+    <div class="columnas">
+      <section class="panel" aria-labelledby="pregunta-etiqueta">
+        <form method="post" action="{{ url_for('inicio') }}" id="consulta">
+          <label id="pregunta-etiqueta" for="pregunta">Tu pregunta</label>
+          <textarea name="pregunta" id="pregunta" rows="3" maxlength="{{ max_pregunta }}"
+                    placeholder="Por ejemplo, ¿cuánto dura un préstamo?" required>{{ pregunta }}</textarea>
+          <button type="submit">Consultar <span aria-hidden="true">→</span></button>
+          <p id="progreso" role="status" hidden>Consultando los documentos…</p>
+        </form>
+
+        {% if error %}
+          <p class="aviso" role="alert">{{ error }}</p>
+        {% elif not generador_disponible %}
+          <p class="aviso">Configura un proveedor de generación para usar el asistente.</p>
+        {% endif %}
+
+        {% if resultado %}
+          <section class="respuesta" aria-labelledby="titulo-respuesta">
+            <h2 id="titulo-respuesta">Respuesta</h2>
+            <p>{{ resultado.texto }}</p>
+            {% if resultado.fuentes %}
+              <h3>Fuentes consultadas</h3>
+              {% for fuente in resultado.fuentes %}
+                <details {% if loop.first %}open{% endif %}>
+                  <summary>{{ fuente.seccion }}</summary>
+                  <p>{{ fuente.texto }}</p>
+                  <small>{{ fuente.documento }} · {{ fuente.id }}</small>
+                </details>
+              {% endfor %}
+            {% endif %}
+          </section>
+        {% endif %}
+      </section>
+
+      <aside class="panel panel-lateral" aria-labelledby="titulo-ejemplos">
+        <h2 id="titulo-ejemplos">Preguntas de ejemplo</h2>
+        <ul>
+          {% for ejemplo in ejemplos %}
+            <li>
+              <form method="post" action="{{ url_for('inicio') }}">
+                <button type="submit" name="pregunta" value="{{ ejemplo }}">{{ ejemplo }}</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="nota">Base de consulta ficticia · {{ fragmentos }} fragmentos</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
